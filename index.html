@@ -128,7 +128,9 @@
       padding: 3px 10px;
       border-radius: 30px;
       letter-spacing: 1px;
+      white-space: nowrap;
     }
+    .hero-cta .price-pill s { opacity: .6; font-weight: 400; }
 
     @media (max-width: 600px) {
       .hero { min-height: 420px; }
@@ -302,7 +304,7 @@
       letter-spacing: 1px;
     }
 
-    select, input[type="text"], input[type="tel"] {
+    select, input[type="text"], input[type="tel"], input[type="number"] {
       width: 100%;
       padding: 13px 16px;
       background: #1a1a1a;
@@ -331,6 +333,14 @@
     }
 
     select option { background: #1a1a1a; }
+
+    /* 年齡欄不顯示上下箭頭 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    /* 會隨課程切換的標題文字（姓名／家長姓名、學員年齡／孩子年齡）維持主標題顏色 */
+    .form-label #name-label-text, .form-label #age-label-text { color: inherit; font-weight: inherit; letter-spacing: inherit; }
 
     .form-hint {
       font-size: 11px;
@@ -505,6 +515,14 @@
       font-size: 15px;
       font-weight: 900;
       letter-spacing: 2px;
+    }
+
+    .ticket-was {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: .6;
+      margin-top: 4px;
     }
 
     .ticket-label small {
@@ -833,7 +851,8 @@
         <div class="ticket-top">
           <div class="ticket-brand">21PUMP 舞藝基地</div>
           <div class="ticket-amount">FREE</div>
-          <div class="ticket-label">免費體驗課 1 堂<small>Free Trial Class</small></div>
+          <div class="ticket-label">新生免費體驗課 1 堂<small>Free Trial Class</small></div>
+          <div class="ticket-was">原價 $100</div>
         </div>
         <div class="ticket-perforation"></div>
         <div class="ticket-bottom">
@@ -844,7 +863,7 @@
           </div>
         </div>
       </div>
-      <p class="promo-desc">填寫資料領取，<strong>專人將盡快與您聯繫</strong>，為您安排體驗課程</p>
+      <p class="promo-desc"><strong>限時活動・登記至 <span class="promo-end">12/15</span> 止</strong><br>填寫資料領取，專人將盡快與您聯繫，為您安排體驗課程</p>
       <button type="button" class="promo-cta" id="promoCta">立即填寫領取</button>
       <p class="fine-print">※ 限新生使用一次・限指定體驗課程・上課時段由專人安排・領取後 30 天內有效</p>
     </div>
@@ -861,7 +880,7 @@
       <div class="hero-sub">旗艦 2 館 · 台中北屯</div>
       <a class="hero-cta" href="#regForm" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'});return false;">
         立刻預約體驗
-        <span class="price-pill">$100</span>
+        <span class="price-pill"><s>$100</s> 限時免費</span>
       </a>
     </div>
   </header>
@@ -898,7 +917,7 @@
       <p class="intro-desc">
         21PUMP 舞藝基地旗艦館，擁有頂尖師資與完善設備。
         不論你是零基礎新生或進階舞者，都能在這裡找到最適合的課程，
-        以體驗課$100的超值價格，踏出第一步！
+        現在官網登記，新生限時免費體驗一堂（原價 $100），踏出第一步！
       </p>
 
       <div class="tag-list">
@@ -934,8 +953,8 @@
     <!-- RIGHT: Form -->
     <div class="form-section" id="formSection" tabindex="-1">
       <div class="form-title">立刻預約</div>
-      <div class="form-subtitle">REGISTER NOW · 體驗課 $100</div>
-      <div class="form-perk"><i class="fa-solid fa-ticket"></i> 填完即送免費體驗課 1 堂</div>
+      <div class="form-subtitle">REGISTER NOW · 新生限時免費</div>
+      <div class="form-perk"><i class="fa-solid fa-ticket"></i> <span>填完即送免費體驗課 1 堂<br>限時活動・登記至 <span class="promo-end">12/15</span> 止</span></div>
 
       <!-- LIFF 歡迎列（從 LINE 開啟時顯示） -->
       <div class="liff-welcome" id="liffWelcome">
@@ -993,6 +1012,12 @@
           <input type="text" id="parent-name" name="parentName" placeholder="請輸入姓名" required>
         </div>
 
+        <!-- 學員年齡（兒童班＝孩子的年齡） -->
+        <div class="form-group">
+          <label class="form-label" for="age"><span id="age-label-text">學員年齡</span> <span>Age</span></label>
+          <input type="number" id="age" name="age" placeholder="例如 8" inputmode="numeric" min="2" max="99" step="1" required>
+        </div>
+
         <!-- 電話 -->
         <div class="form-group">
           <label class="form-label" for="phone">聯絡電話 <span>Phone</span></label>
@@ -1020,7 +1045,8 @@
             <div class="ticket-top">
               <div class="ticket-brand">21PUMP 舞藝基地</div>
               <div class="ticket-amount">FREE</div>
-              <div class="ticket-label">免費體驗課 1 堂<small>Free Trial Class</small></div>
+              <div class="ticket-label">新生免費體驗課 1 堂<small>Free Trial Class</small></div>
+          <div class="ticket-was">原價 $100</div>
             </div>
             <div class="ticket-perforation"></div>
             <div class="ticket-bottom">
@@ -1221,11 +1247,13 @@
         document.getElementById("child-name").required = true;
         nameLabelText.textContent = "家長姓名";
         document.getElementById("parent-name").placeholder = "請輸入家長姓名";
+        document.getElementById("age-label-text").textContent = "孩子年齡";
       } else {
         childGroup.style.display = "none";
         document.getElementById("child-name").required = false;
         nameLabelText.textContent = "姓名";
         document.getElementById("parent-name").placeholder = "請輸入姓名";
+        document.getElementById("age-label-text").textContent = "學員年齡";
       }
     }
 
@@ -1243,16 +1271,23 @@
       const parentName = document.getElementById("parent-name").value.trim();
       const phone      = document.getElementById("phone").value.trim();
       const childName  = document.getElementById("child-name").value.trim();
+      const ageRaw     = document.getElementById("age").value.trim();
+      const age        = Number(ageRaw);
 
       const isChild = document.getElementById("child-name").required;
 
-      if (!branch || !interest || !parentName || !phone || (isChild && !childName)) {
+      if (!branch || !interest || !parentName || !phone || !ageRaw || (isChild && !childName)) {
         alert("請填寫所有必填欄位");
         return;
       }
 
       if (!prefs.length) {
         alert("請至少選一個方便的時段");
+        return;
+      }
+
+      if (!Number.isInteger(age) || age < 2 || age > 99) {
+        alert("請填寫正確的年齡（2–99 歲）");
         return;
       }
 
@@ -1276,6 +1311,7 @@
         timeSlot:  prefs.join("、"),
         childName,
         parentName,
+        age,
         phone,
         idToken,      // ← 後台向 LINE 驗證後才取得 User ID
         website: document.getElementById("website").value
@@ -1401,7 +1437,8 @@
       ctx.fillStyle = "#111111"; ctx.textAlign = "center";
       ctx.font = sans(900, 24); ctx.fillText("21PUMP 舞藝基地", W / 2, Y + 64);
       ctx.font = '140px "Bebas Neue", "Arial Narrow", sans-serif'; ctx.fillText("FREE", W / 2, Y + 210);
-      ctx.font = sans(900, 34); ctx.fillText("免費體驗課 1 堂", W / 2, Y + 268);
+      ctx.font = sans(900, 34); ctx.fillText("新生免費體驗課 1 堂", W / 2, Y + 262);
+      ctx.globalAlpha = 0.6; ctx.font = sans(700, 20); ctx.fillText("原價 $100", W / 2, Y + 298); ctx.globalAlpha = 1;
 
       // 券號
       ctx.globalAlpha = 0.55; ctx.font = sans(900, 20); ctx.fillText("券號", W / 2, Y + PERF + 60); ctx.globalAlpha = 1;
@@ -1440,6 +1477,12 @@
     // ══════════════════════════════════════════════════
     // 進站彈窗 — 免費體驗課
     // ══════════════════════════════════════════════════
+    // 限時活動截止日：換檔時只改這一行
+    const PROMO_END = "2026-12-15";
+    document.querySelectorAll(".promo-end").forEach(el => {
+      el.textContent = Number(PROMO_END.slice(5, 7)) + "/" + Number(PROMO_END.slice(8, 10));
+    });
+
     const VOUCHER_KEY = "21pump_voucher";
     const SNOOZE_KEY  = "21pump_promo_snooze_until";
     const SNOOZE_DAYS = 3;   // 按 ✕ 關掉後幾天內不再跳出
