@@ -1,9 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>21PUMP 舞藝基地 — 課程體驗預約</title>
+  <title>21PUMP 舞藝基地｜台中北屯街舞教室・成人兒童幼兒舞蹈課程</title>
+  <meta name="description" content="21PUMP 舞藝基地在台中北屯有太原館（太原車站正下方）和飛躍館。開設 Hip-Hop、Popping、Locking、Breaking、Jazz、K-POP、流行 MV，以及兒童街舞、幼兒律動課程，零基礎也能上，官網可登記新生體驗課。">
+  <link rel="canonical" href="https://project-uj8dd.vercel.app/">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/image/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="21PUMP 舞藝基地">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="21PUMP 舞藝基地｜台中北屯街舞教室・成人兒童幼兒舞蹈課程">
+  <meta property="og:description" content="21PUMP 舞藝基地在台中北屯有太原館（太原車站正下方）和飛躍館。開設 Hip-Hop、Popping、Locking、Breaking、Jazz、K-POP、流行 MV，以及兒童街舞、幼兒律動課程，零基礎也能上，官網可登記新生體驗課。">
+  <meta property="og:url" content="https://project-uj8dd.vercel.app/">
+  <meta property="og:image" content="https://project-uj8dd.vercel.app/image/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://project-uj8dd.vercel.app/#org", "name": "21PUMP 舞藝基地", "alternateName": ["21PUMP", "21PUMP DANCE"], "url": "https://project-uj8dd.vercel.app/", "logo": "https://project-uj8dd.vercel.app/image/icon-512.png", "telephone": "+886-977-038835", "sameAs": ["https://line.me/R/ti/p/%40977kqexo"]}, {"@type": "LocalBusiness", "@id": "https://project-uj8dd.vercel.app/#taiyuan", "name": "21PUMP 舞藝基地 太原館", "parentOrganization": {"@id": "https://project-uj8dd.vercel.app/#org"}, "url": "https://project-uj8dd.vercel.app/", "image": "https://project-uj8dd.vercel.app/image/og.jpg", "telephone": "+886-977-038835", "address": {"@type": "PostalAddress", "streetAddress": "東光路665號1F", "addressLocality": "北屯區", "addressRegion": "臺中市", "postalCode": "406", "addressCountry": "TW"}, "description": "太原車站正下方"}, {"@type": "LocalBusiness", "@id": "https://project-uj8dd.vercel.app/#feiyue", "name": "21PUMP 舞藝基地 飛躍館", "parentOrganization": {"@id": "https://project-uj8dd.vercel.app/#org"}, "url": "https://project-uj8dd.vercel.app/", "image": "https://project-uj8dd.vercel.app/image/og.jpg", "telephone": "+886-977-038835", "address": {"@type": "PostalAddress", "streetAddress": "廍子里太和二街116號2樓", "addressLocality": "北屯區", "addressRegion": "臺中市", "postalCode": "406", "addressCountry": "TW"}}, {"@type": "WebSite", "@id": "https://project-uj8dd.vercel.app/#site", "url": "https://project-uj8dd.vercel.app/", "name": "21PUMP 舞藝基地", "inLanguage": "zh-Hant-TW", "publisher": {"@id": "https://project-uj8dd.vercel.app/#org"}}]}</script>
+  <script>
+    // ══ 免費體驗課活動：只要改這一行（Code.gs 的 PROMO_END 也要改成同一天）══
+    // 填日期 = 活動做到那天 23:59（台灣時間）；過了就自動變回一般體驗課預約。
+    // 要再開活動：改成新的截止日。要立刻關掉：改成昨天的日期。
+    window.PROMO_END = "2026-12-30";
+    window.PROMO_ON = Date.now() <= new Date(window.PROMO_END + "T23:59:59+08:00").getTime();
+    document.documentElement.classList.toggle("promo-on", window.PROMO_ON);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -135,6 +161,57 @@
     @media (max-width: 600px) {
       .hero { min-height: 420px; }
       .hero-content { padding: 28px 24px; }
+    }
+
+    .hero-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .hero-title .hero-logo-text { font-size: clamp(48px, 9vw, 80px); font-weight: 400; }
+    .hero-name { color: #fff; font-size: clamp(20px, 4vw, 30px); font-weight: 900; letter-spacing: 4px; }
+
+    /* ── 課表、館別、問答 ── */
+    .sec { padding: 64px 24px; }
+    .sec-in { max-width: 960px; margin: 0 auto; }
+    .sec-alt { background: var(--card-bg); }
+    .sec-dark { background: var(--black); color: #fff; }
+    .sec-dark .section-label { color: rgba(255,255,255,0.45); }
+    .sec-title { font-size: clamp(26px, 4vw, 34px); font-weight: 900; line-height: 1.25; margin-bottom: 10px; }
+    .sec-lede { color: var(--gray); font-size: 15px; line-height: 1.8; margin-bottom: 24px; }
+    .sec-dark .sec-lede { color: rgba(255,255,255,0.7); }
+    .sch-tabs { display: inline-flex; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 4px; gap: 4px; margin-bottom: 20px; }
+    .sch-tabs button { font: inherit; font-weight: 700; font-size: 15px; border: 0; background: none; padding: 10px 22px; border-radius: 4px; cursor: pointer; color: var(--gray); }
+    .sch-tabs button[aria-selected="true"] { background: var(--black); color: var(--yellow); }
+    .sch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .sch-day { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .sch-day h3 { background: var(--black); color: var(--yellow); font-size: 15px; padding: 10px 16px; letter-spacing: 2px; }
+    .sch-day ul { list-style: none; }
+    .sch-day li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 10px; padding: 11px 16px; border-top: 1px solid var(--border); font-size: 14px; }
+    .sch-day li:first-child { border-top: 0; }
+    .sch-time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sch-name { font-weight: 700; }
+    .sch-name .kid { display: inline-block; background: var(--yellow); color: var(--black); font-size: 11px; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: 2px; }
+    .sch-meta { grid-column: 2; color: var(--gray); font-size: 13px; }
+    .sch-cta { margin-top: 24px; }
+    .btn-dark { display: inline-flex; align-items: center; gap: 8px; background: var(--black); color: var(--yellow); font-weight: 900; padding: 14px 26px; border-radius: 4px; text-decoration: none; letter-spacing: 1px; }
+    .loc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .loc { background: var(--black-soft); border-radius: 8px; padding: 24px; border-top: 4px solid var(--yellow); }
+    .loc h3 { font-size: 22px; margin-bottom: 10px; }
+    .loc p { color: rgba(255,255,255,0.8); line-height: 1.8; font-size: 15px; }
+    .loc a { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--yellow); font-weight: 700; text-decoration: none; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .contact-row a { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: var(--black); font-weight: 900; padding: 14px 22px; border-radius: 4px; text-decoration: none; }
+    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+    .faq summary { cursor: pointer; padding: 18px 20px; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--yellow-dark); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq .ans { padding: 0 20px 18px; color: var(--gray); line-height: 1.9; font-size: 15px; }
+    .foot-in { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; text-align: left; }
+    .foot-in h2 { font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 2px; margin-bottom: 10px; }
+    .foot-in p, .foot-in a { color: rgba(255,255,255,0.75); line-height: 2; font-size: 14px; text-decoration: none; display: block; }
+    .foot-in a:hover { color: var(--yellow); }
+    .foot-copy { max-width: 960px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    @media (max-width: 760px) {
+      .sch-grid, .loc-grid, .foot-in { grid-template-columns: minmax(0, 1fr); }
+      .sec { padding: 48px 16px; }
     }
 
     /* ── INFO BAR ── */
@@ -411,7 +488,7 @@
     footer {
       background: var(--black);
       text-align: center;
-      padding: 24px;
+      padding: 40px 24px 28px;
       font-size: 13px;
       color: rgba(255,255,255,0.3);
       letter-spacing: 1px;
@@ -424,6 +501,23 @@
       border-top: 1px solid #2a2a2a;
       margin: 24px 0 20px;
     }
+
+    /* ── 活動中才顯示 data-promo="on"，結束後才顯示 data-promo="off" ── */
+    html:not(.promo-on) [data-promo="on"], html.promo-on [data-promo="off"] { display: none !important; }
+
+    /* ── 上方欄目 ── */
+    .site-nav { background: var(--black); position: relative; z-index: 5; }
+    .site-nav-in { max-width: 1100px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 18px; min-height: 52px; overflow-x: auto; scrollbar-width: none; }
+    .site-nav-in::-webkit-scrollbar { display: none; }
+    @media (max-width: 480px) { .site-nav-in { gap: 14px; } .site-nav a.item { font-size: 14px; } .site-logo { font-size: 22px; } }
+    .site-logo { font-family: "Bebas Neue", sans-serif; font-size: 26px; letter-spacing: 1px; color: #fff; text-decoration: none; margin-right: auto; }
+    .site-logo b { font-weight: 400; color: var(--yellow); }
+    .site-nav a.item { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 15px; font-weight: 700; padding: 14px 2px; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .site-nav a.item[aria-current="page"] { color: #fff; border-bottom-color: var(--yellow); }
+
+    /* ── 在 LINE 內用一般連結打開時的提示 ── */
+    .line-hint { display: none; align-items: center; gap: 10px; background: #E8F8EE; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; font-size: 13px; color: #14532d; }
+    .line-hint a { margin-left: auto; color: #14532d; font-weight: 700; white-space: nowrap; }
 
     /* ── LIFF 歡迎列 ── */
     .liff-welcome {
@@ -839,6 +933,17 @@
 </head>
 <body>
 
+  <!-- ── 上方欄目 ── -->
+  <nav class="site-nav" aria-label="主要">
+    <div class="site-nav-in">
+      <a class="site-logo" href="/">21<b>PUMP</b></a>
+      <a class="item" href="/" aria-current="page">體驗課登記</a>
+      <a class="item" href="/#schedule">課表</a>
+      <a class="item" href="/#locations">交通</a>
+      <a class="item" href="/festival.html">學園祭</a>
+    </div>
+  </nav>
+
   <!-- ── 進站彈窗 ── -->
   <div class="promo-overlay" id="promo" hidden>
     <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
@@ -863,7 +968,7 @@
           </div>
         </div>
       </div>
-      <p class="promo-desc"><strong>限時活動・登記至 <span class="promo-end">12/15</span> 止</strong><br>填寫資料領取，專人將盡快與您聯繫，為您安排體驗課程</p>
+      <p class="promo-desc"><strong>限時活動・登記至 <span class="promo-end">12/30</span> 止</strong><br>填寫資料領取，專人將盡快與您聯繫，為您安排體驗課程</p>
       <button type="button" class="promo-cta" id="promoCta">立即填寫領取</button>
       <p class="fine-print">※ 限新生使用一次・限指定體驗課程・上課時段由專人安排・領取後 30 天內有效</p>
     </div>
@@ -874,13 +979,15 @@
     <img
       class="hero-photo"
       src="image/21_all.jpg"
-      alt="21PUMP 舞藝基地"
+      alt="21PUMP 舞藝基地：不只是街舞、開始上課、100% 新手友善"
+      width="2400" height="800" fetchpriority="high"
     >
     <div class="hero-content">
-      <div class="hero-sub">旗艦 2 館 · 台中北屯</div>
+      <h1 class="hero-title"><span class="hero-logo-text">21PUMP</span><span class="hero-name">舞藝基地</span></h1>
+      <div class="hero-sub">台中北屯街舞教室 · 旗艦 2 館</div>
       <a class="hero-cta" href="#regForm" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'});return false;">
         立刻預約體驗
-        <span class="price-pill"><s>$100</s> 限時免費</span>
+        <span class="price-pill" data-promo="on"><s>$100</s> 限時免費</span><span class="price-pill" data-promo="off">體驗課 $100</span>
       </a>
     </div>
   </header>
@@ -917,7 +1024,7 @@
       <p class="intro-desc">
         21PUMP 舞藝基地旗艦館，擁有頂尖師資與完善設備。
         不論你是零基礎新生或進階舞者，都能在這裡找到最適合的課程，
-        現在官網登記，新生限時免費體驗一堂（原價 $100），踏出第一步！
+        <span data-promo="on">現在官網登記，新生限時免費體驗一堂（原價 $100），踏出第一步！</span><span data-promo="off">先來上一堂體驗課（$100），踏出第一步！</span>
       </p>
 
       <div class="tag-list">
@@ -953,8 +1060,8 @@
     <!-- RIGHT: Form -->
     <div class="form-section" id="formSection" tabindex="-1">
       <div class="form-title">立刻預約</div>
-      <div class="form-subtitle">REGISTER NOW · 新生限時免費</div>
-      <div class="form-perk"><i class="fa-solid fa-ticket"></i> <span>填完即送免費體驗課 1 堂<br>限時活動・登記至 <span class="promo-end">12/15</span> 止</span></div>
+      <div class="form-subtitle">REGISTER NOW · <span data-promo="on">新生限時免費</span><span data-promo="off">體驗課預約</span></div>
+      <div class="form-perk" data-promo="on"><i class="fa-solid fa-ticket"></i> <span>填完即送免費體驗課 1 堂<br>限時活動・登記至 <span class="promo-end">12/30</span> 止</span></div>
 
       <!-- LIFF 歡迎列（從 LINE 開啟時顯示） -->
       <div class="liff-welcome" id="liffWelcome">
@@ -964,6 +1071,8 @@
           <div class="liff-hint">已透過 LINE 登入</div>
         </div>
       </div>
+
+      <div class="line-hint" id="lineHint">想在 LINE 收到確認訊息？<a href="https://liff.line.me/2012408770-C79uv8GI">用 LINE 登記 →</a></div>
 
       <form id="regForm" novalidate>
         <!-- 館別 -->
@@ -1078,6 +1187,71 @@
 
   </main>
 
+  <!-- ── 課表 ── -->
+  <section class="sec sec-alt" id="schedule" aria-labelledby="schTitle">
+    <div class="sec-in">
+      <p class="section-label">Schedule</p>
+      <h2 class="sec-title" id="schTitle">課表</h2>
+      <p class="sec-lede">週二到週日開課，週一公休。課表每月更新，實際以館內公告為準。</p>
+      <div class="sch-tabs" role="tablist" aria-label="選擇館別" id="schTabs"></div>
+      <div id="schBody"><noscript><p>請開啟 JavaScript 查看課表，或加 LINE：@977kqexo 詢問。</p></noscript></div>
+      <p class="sch-cta"><a class="btn-dark" href="#formSection"><span data-promo="on">登記免費體驗課 →</span><span data-promo="off">預約體驗課 →</span></a></p>
+    </div>
+  </section>
+
+  <!-- ── 館別與交通 ── -->
+  <section class="sec sec-dark" id="locations" aria-labelledby="locTitle">
+    <div class="sec-in">
+      <p class="section-label">Locations</p>
+      <h2 class="sec-title" id="locTitle">兩館都在台中北屯</h2>
+      <p class="sec-lede">成人班和幼兒班在太原館，兒童班兩館都有。</p>
+      <div class="loc-grid">
+        <div class="loc">
+          <h3>太原館</h3>
+          <p>台中市北屯區東光路665號1F<br>太原車站正下方，出站即到</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%9D%B1%E5%85%89%E8%B7%AF665%E8%99%9F" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> 在 Google 地圖開啟</a>
+        </div>
+        <div class="loc">
+          <h3>飛躍館</h3>
+          <p>台中市北屯區廍子里太和二街116號2樓<br>兒童課程</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E5%A4%AA%E5%92%8C%E4%BA%8C%E8%A1%97116%E8%99%9F" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> 在 Google 地圖開啟</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <a href="https://line.me/R/ti/p/%40977kqexo" target="_blank" rel="noopener"><i class="fa-brands fa-line"></i> LINE：@977kqexo</a>
+        <a href="tel:+886977038835"><i class="fa-solid fa-phone"></i> 0977-038835</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 常見問題 ── -->
+  <section class="sec" id="faq" aria-labelledby="faqTitle">
+    <div class="sec-in faq">
+      <p class="section-label">FAQ</p>
+      <h2 class="sec-title" id="faqTitle">常見問題</h2>
+      <details>
+        <summary>完全沒跳過舞，可以上嗎？</summary>
+        <div class="ans">可以。課程分成入門、初階、中階等程度，第一次來建議從入門或初階開始。不確定選哪一堂，登記時選「還不確定，請推薦我」，我們會依年齡和程度幫你安排。</div>
+      </details>
+      <details>
+        <summary>小朋友可以上哪些課？</summary>
+        <div class="ans">幼兒有「幼兒啟蒙律動」、「幼兒街舞律動」；兒童有「兒童街舞入門」、「兒童地板入門」、「兒童 Hip-Hop」、「兒童 K-POP」。登記時填孩子的年齡，我們會推薦適合的班。</div>
+      </details>
+      <details>
+        <summary>體驗課怎麼預約？</summary>
+        <div class="ans">在這一頁填表登記，專人會盡快聯繫，幫你安排體驗課時段。<span data-promo="on">新生現在登記，可限時免費體驗一堂（原價 $100），登記至 <span class="promo-end">12/30</span> 止；限新生使用一次、限指定體驗課程，領取後 30 天內有效。</span><span data-promo="off">體驗課一堂 $100。</span></div>
+      </details>
+      <details>
+        <summary>兩個館在哪裡？</summary>
+        <div class="ans">太原館：台中市北屯區東光路665號1F，就在太原車站正下方。<br>飛躍館：台中市北屯區廍子里太和二街116號2樓。</div>
+      </details>
+      <details>
+        <summary>還有其他問題，要怎麼聯絡？</summary>
+        <div class="ans">加 LINE 官方帳號 <a href="https://line.me/R/ti/p/%40977kqexo" target="_blank" rel="noopener">@977kqexo</a>，或打 0977-038835。</div>
+      </details>
+    </div>
+  </section>
+
   <!-- ── 存到相簿：顯示產生好的抵用券圖片 ── -->
   <div class="promo-overlay" id="saveSheet" hidden>
     <div class="save-card" role="dialog" aria-modal="true" aria-label="儲存抵用券">
@@ -1090,42 +1264,55 @@
 
   <!-- ── FOOTER ── -->
   <footer>
-    <strong>21PUMP 舞藝基地 · 旗艦2館</strong><br>
-    太原館｜台中市北屯區東光路665號1F（太原車站正下方）<br>
-    飛躍館｜台中市北屯區廍子里太和二街116號2樓
+    <div class="foot-in">
+      <div><h2>21PUMP 舞藝基地</h2><p>太原館｜台中市北屯區東光路665號1F（太原車站正下方）<br>飛躍館｜台中市北屯區廍子里太和二街116號2樓</p></div>
+      <div><h2>聯絡</h2><a href="https://line.me/R/ti/p/%40977kqexo" target="_blank" rel="noopener">LINE：@977kqexo</a><a href="tel:+886977038835">電話：0977-038835</a></div>
+      <div><h2>網站</h2><a href="/#formSection">體驗課登記</a><a href="/#schedule">課表</a><a href="/#locations">交通</a><a href="/festival.html">學園祭</a></div>
+    </div>
+    <p class="foot-copy">© 2026 <strong>21PUMP</strong> 舞藝基地</p>
   </footer>
 
-  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <script>
-    if (typeof liff === "undefined") {
-      document.write('<script src="https://cdn.jsdelivr.net/npm/@line/liff@2/dist/lib/index.js"><\/script>');
-    }
-  </script>
   <script>
     // ══════════════════════════════════════════════════
-    // LIFF 初始化 — 從 LINE 開啟時登入，送出時附上 ID Token
+    // LIFF — 只在「LINE 的 LIFF 視窗」裡取得身分；其他情況一律不跳轉登入
+    //
+    // 之前在 LINE 點一般連結會被強制跳去 LINE 登入，而 LINE 只接受 LIFF 設定的那個網址，
+    // 其他路徑、預覽網址都會回 400，客人就看到打不開。所以現在：
+    //   1. 頁面先顯示，LIFF 在背景載入，載不到也不影響填表。
+    //   2. 不主動呼叫 liff.login()。想收 LINE 確認訊息的人，用提示列的 LIFF 連結開啟。
     // ══════════════════════════════════════════════════
     let liffLoggedIn = false;
 
     const LIFF_ID = "2012408770-C79uv8GI";
 
+    function loadScript(src, ms) {
+      return new Promise((resolve, reject) => {
+        const el = document.createElement("script");
+        const timer = setTimeout(() => reject(new Error("逾時")), ms);
+        el.src = src; el.charset = "utf-8"; el.async = true;
+        el.onload = () => { clearTimeout(timer); resolve(); };
+        el.onerror = () => { clearTimeout(timer); reject(new Error("載入失敗")); };
+        document.head.appendChild(el);
+      });
+    }
+
+    // LIFF 連結帶的站內路徑（例如 liff.line.me/…/festival.html）。只認得這個清單，避免被導到別的網站
+    function liffTarget() {
+      const state = new URLSearchParams(location.search).get("liff.state") || "";
+      const m = /^\/(festival\.html|partner)(\?[^#]*)?(#.*)?$/.exec(state);
+      return m ? "/" + m[1] + (m[2] || "") + (m[3] || "") : "";
+    }
+
     async function initLiff() {
-      if (typeof liff === "undefined") {
-        console.warn("LIFF SDK 載入失敗");
-        return;
-      }
+      const isLineBrowser = /\bLine\//i.test(navigator.userAgent);
+      const isLiffLink = /[?&]liff\./.test(location.search) || /access_token=/.test(location.hash);
+      if (!isLineBrowser && !isLiffLink) return;   // 一般瀏覽器用不到 LIFF，不載入
 
       try {
+        await loadScript("https://static.line-scdn.net/liff/edge/2/sdk.js", 8000);
         await liff.init({ liffId: LIFF_ID });
-
-        const isLineBrowser = /Line\//i.test(navigator.userAgent);
-        const shouldUseLineLogin = liff.isInClient() || isLineBrowser;
-        if (!shouldUseLineLogin) {
-          return;
-        }
-
         if (!liff.isLoggedIn()) {
-          liff.login({ redirectUri: window.location.href });
+          if (isLineBrowser) document.getElementById("lineHint").style.display = "flex";
           return;
         }
 
@@ -1140,6 +1327,9 @@
         welcome.style.display = "flex";
       } catch (err) {
         console.warn("LIFF 初始化失敗", err);
+        // SDK 載不到時，自己把客人帶到連結指定的頁面
+        const target = liffTarget();
+        if (target && typeof liff === "undefined") location.replace(target);
       }
     }
 
@@ -1200,6 +1390,26 @@
     }));
 
     const DAY_ORDER = [2, 3, 4, 5, 6, 0];   // 週一公休，從週二排到週日
+
+    // 課表區：照上面的 SCHEDULE 自動排，不用另外改
+    (function renderSchedule() {
+      const DAY = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+      const tabs = document.getElementById("schTabs"), body = document.getElementById("schBody");
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      function show(key) {
+        tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.b === key)));
+        body.innerHTML = '<div class="sch-grid">' + DAY_ORDER.map(d => {
+          const list = SCHEDULE.filter(c => c.branch === key && c.day === d).sort((a, z) => a.start.localeCompare(z.start));
+          if (!list.length) return "";
+          return '<div class="sch-day"><h3>' + DAY[d] + '</h3><ul>' + list.map(c =>
+            '<li><span class="sch-time">' + c.start + "–" + c.end + '</span><span class="sch-name">' + esc(c.name) + (c.isChild ? '<span class="kid">兒童</span>' : "") + "</span>" +
+            '<span class="sch-meta">' + esc(c.teacher) + " 老師" + (c.room ? "・" + esc(c.room) + " 教室" : "") + (c.note ? "・" + esc(c.note) : "") + "</span></li>").join("") + "</ul></div>";
+        }).join("") + "</div>";
+      }
+      tabs.innerHTML = Object.entries(BRANCHES).map(([k, b]) => '<button type="button" role="tab" data-b="' + k + '">' + b.name + "</button>").join("");
+      tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.b); });
+      show(Object.keys(BRANCHES)[0]);
+    })();
     const NOT_SURE = { adult: "還不確定，請推薦我（成人）", child: "還不確定，請推薦我（兒童）" };
 
     function option(value, text, opts = {}) {
@@ -1477,8 +1687,8 @@
     // ══════════════════════════════════════════════════
     // 進站彈窗 — 免費體驗課
     // ══════════════════════════════════════════════════
-    // 限時活動截止日：換檔時只改這一行
-    const PROMO_END = "2026-12-15";
+    // 截止日在最上面的 <head> 裡（window.PROMO_END）
+    const PROMO_END = window.PROMO_END;
     document.querySelectorAll(".promo-end").forEach(el => {
       el.textContent = Number(PROMO_END.slice(5, 7)) + "/" + Number(PROMO_END.slice(8, 10));
     });
@@ -1530,7 +1740,7 @@
 
     const alreadyClaimed = !!store.get(VOUCHER_KEY);
     const snoozed = Date.now() < Number(store.get(SNOOZE_KEY) || 0);
-    if (!alreadyClaimed && !snoozed) {
+    if (window.PROMO_ON && !alreadyClaimed && !snoozed) {
       setTimeout(openPromo, 1000);
     }
   </script>

@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    {
+      "source": "/partner",
+      "destination": "/festival.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/partner",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
