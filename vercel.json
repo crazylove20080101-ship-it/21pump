@@ -15,5 +15,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "project-uj8dd.vercel.app"
+        }
+      ],
+      "destination": "https://www.21pump.com.tw/:path*",
+      "permanent": true
+    }
   ]
 }
