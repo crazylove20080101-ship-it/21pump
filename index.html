@@ -23,11 +23,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.21pump.com.tw/#org", "name": "21PUMP 舞藝基地", "alternateName": ["21PUMP", "21PUMP DANCE"], "url": "https://www.21pump.com.tw/", "logo": "https://www.21pump.com.tw/image/icon-512.png", "telephone": "+886-977-038835", "sameAs": ["https://line.me/R/ti/p/%40977kqexo"]}, {"@type": "LocalBusiness", "@id": "https://www.21pump.com.tw/#taiyuan", "name": "21PUMP 舞藝基地 太原館", "parentOrganization": {"@id": "https://www.21pump.com.tw/#org"}, "url": "https://www.21pump.com.tw/", "image": "https://www.21pump.com.tw/image/og.jpg", "telephone": "+886-977-038835", "address": {"@type": "PostalAddress", "streetAddress": "東光路665號1F", "addressLocality": "北屯區", "addressRegion": "臺中市", "postalCode": "406", "addressCountry": "TW"}, "description": "太原車站正下方"}, {"@type": "LocalBusiness", "@id": "https://www.21pump.com.tw/#feiyue", "name": "21PUMP 舞藝基地 飛躍館", "parentOrganization": {"@id": "https://www.21pump.com.tw/#org"}, "url": "https://www.21pump.com.tw/", "image": "https://www.21pump.com.tw/image/og.jpg", "telephone": "+886-977-038835", "address": {"@type": "PostalAddress", "streetAddress": "廍子里太和二街116號2樓", "addressLocality": "北屯區", "addressRegion": "臺中市", "postalCode": "406", "addressCountry": "TW"}}, {"@type": "WebSite", "@id": "https://www.21pump.com.tw/#site", "url": "https://www.21pump.com.tw/", "name": "21PUMP 舞藝基地", "inLanguage": "zh-Hant-TW", "publisher": {"@id": "https://www.21pump.com.tw/#org"}}]}</script>
   <script>
-    // ══ 免費體驗課活動：只要改這一行（Code.gs 的 PROMO_END 也要改成同一天）══
-    // 填日期 = 活動做到那天 23:59（台灣時間）；過了就自動變回一般體驗課預約。
-    // 要再開活動：改成新的截止日。要立刻關掉：改成昨天的日期。
+    // ══ 免費體驗課活動：目前關閉（2026/12/16 起，體驗課維持 $100，不限時間）══
+    // 以後要再開：把 PROMO_OFF 改成 false，PROMO_END 填新的截止日
+    // （Code.gs 的 PROMO_OFF、PROMO_END 也要改成一樣）。
+    window.PROMO_OFF = true;
     window.PROMO_END = "2026-12-30";
-    window.PROMO_ON = Date.now() <= new Date(window.PROMO_END + "T23:59:59+08:00").getTime();
+    window.PROMO_ON = !window.PROMO_OFF && Date.now() <= new Date(window.PROMO_END + "T23:59:59+08:00").getTime();
     document.documentElement.classList.toggle("promo-on", window.PROMO_ON);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
