@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+upda<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
@@ -213,7 +213,7 @@
               <div class="f" id="groupRow" hidden><label for="bGroup">團體名稱</label><input id="bGroup" maxlength="40"><span class="ferr" id="eGroup"></span></div>
               <div class="f"><label for="bName">訂購人姓名</label><input id="bName" maxlength="40" autocomplete="name"><span class="ferr" id="eName"></span></div>
               <div class="f"><label for="bPhone">手機</label><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912-345-678"><span class="ferr" id="ePhone"></span></div>
-              <div class="f"><label for="bEmail">Email <em>選填</em></label><input id="bEmail" type="email" maxlength="80" autocomplete="email"></div>
+              <div class="f"><label for="bEmail">Email <em>選填・建議填寫</em></label><input id="bEmail" type="email" maxlength="80" autocomplete="email" aria-describedby="hEmail"><span class="muted" id="hEmail" style="font-size:13px">填了會把訂單和電子票寄給你，比較不怕找不到。</span><span class="ferr" id="eEmail"></span></div>
               <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
               <h3 style="margin-top:6px">付款方式</h3>
               <div class="pay">
@@ -422,6 +422,8 @@ async function submit() {
   let ok = setErr('bName', 'eName', name ? '' : '請填訂購人姓名');
   ok = setErr('bPhone', 'ePhone', /^09\d{8}$/.test(phone) ? '' : '請填 09 開頭的 10 碼手機') && ok;
   ok = setErr('bGroup', 'eGroup', kind() === 'group' && !group ? '請填團體名稱' : '') && ok;
+  const email = $('bEmail').value.trim();
+  ok = setErr('bEmail', 'eEmail', !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Email 格式不對，不想填可以空白') && ok;
   ok = setErr(null, 'ePay', pay ? '' : '請選一種付款方式') && ok;
   const bad = rule();
   if (!ok || bad) { $('formErr').hidden = false; $('formErr').textContent = bad || '還有欄位沒填好'; $('buyForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -436,7 +438,7 @@ async function submit() {
     cart.clear(); addons.book = 0; addons.tee = {}; $('bookQty').textContent = '0'; renderSizes();
     justPlaced = r.token;
     location.hash = 'o=' + r.token;
-    notify('placed', r.token).then(x => { if (x && x.line && justPlaced === r.token) { lineSent = r.token; if (current && current.token === r.token) renderOrder(); } });
+    notify('placed', r.token).then(x => { if (x && (x.line || x.mail) && justPlaced === r.token) { if (x.line) lineSent = r.token; if (x.mail) mailSent = r.token; if (current && current.token === r.token) renderOrder(); } });
   } catch (err) {
     retry = !!err.net;                                // 斷線時沿用同一個編號，重送不會變兩張
     if (!retry) reqId = uuid();
@@ -448,7 +450,7 @@ async function submit() {
 }
 
 // ── 訂單頁／電子票 ──
-let current = null, justPlaced = null, lineSent = null, timer = null;
+let current = null, justPlaced = null, lineSent = null, mailSent = null, timer = null;
 const MKEY = '21pump_fest_orders';
 const mine = () => { try { return JSON.parse(store.get(MKEY) || '[]').filter(x => x && /^[0-9a-f]{64}$/.test(x.token)); } catch (e) { return []; } };
 function remember(no, token) { store.set(MKEY, JSON.stringify([{ no, token }, ...mine().filter(x => x.no !== no)].slice(0, 20))); }
@@ -503,7 +505,7 @@ function renderOrder() {
       <dt>金額</dt><dd class="big num">${money(o.amount)}</dd><span></span>
       ${o.status === 'hold' ? `<dt>保留到</dt><dd>${fmt(o.expires_at)}</dd><span></span>` : ''}
       ${o.status === 'paid' ? '' : `<dt>座位</dt><dd style="font-weight:500">${o.tickets.map(t => esc(t.seat) + '（' + (TYPE[t.type] || '') + '）').join('、')}</dd><span></span>${ex ? `<dt>加購</dt><dd style="font-weight:500">${esc(ex)}</dd><span></span>` : ''}`}</dl>
-    ${live || o.status === 'paid' ? `<div class="savebox"><p>${lineSent === token ? '<b>訂單連結已經傳到你的 LINE。</b>' : `<b>請存好這一頁的連結</b>，之後看付款狀態和電子票都用它。也可以用訂單編號 <b>${esc(o.no)}</b> 加手機查詢。`}</p><button type="button" class="copy" data-copy="${esc(location.origin + location.pathname)}#o=${token}">複製訂單連結</button></div>` : ''}
+    ${live || o.status === 'paid' ? `<div class="savebox"><p>${lineSent === token ? '<b>訂單連結已經傳到你的 LINE。</b>' : mailSent === token ? '<b>訂單已經寄到你的 Email。</b>付款確認後也會寄電子票，沒看到請找找垃圾郵件。' : `<b>請存好這一頁的連結</b>，之後看付款狀態和電子票都用它。也可以用訂單編號 <b>${esc(o.no)}</b> 加手機查詢。`}</p><button type="button" class="copy" data-copy="${esc(location.origin + location.pathname)}#o=${token}">複製訂單連結</button></div>` : ''}
     ${body}
     <p style="margin-top:24px"><a class="btn ghost" href="#">回購票頁</a></p></div>`;
   if ($('rAt')) {
