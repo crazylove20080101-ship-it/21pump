@@ -1,4 +1,4 @@
-upda<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
@@ -213,7 +213,7 @@ upda<!DOCTYPE html>
               <div class="f" id="groupRow" hidden><label for="bGroup">團體名稱</label><input id="bGroup" maxlength="40"><span class="ferr" id="eGroup"></span></div>
               <div class="f"><label for="bName">訂購人姓名</label><input id="bName" maxlength="40" autocomplete="name"><span class="ferr" id="eName"></span></div>
               <div class="f"><label for="bPhone">手機</label><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912-345-678"><span class="ferr" id="ePhone"></span></div>
-              <div class="f"><label for="bEmail">Email <em>選填・建議填寫</em></label><input id="bEmail" type="email" maxlength="80" autocomplete="email" aria-describedby="hEmail"><span class="muted" id="hEmail" style="font-size:13px">填了會把訂單和電子票寄給你，比較不怕找不到。</span><span class="ferr" id="eEmail"></span></div>
+              <div class="f"><label for="bEmail">Email</label><input id="bEmail" type="email" maxlength="80" autocomplete="email" inputmode="email" required aria-describedby="hEmail"><span class="muted" id="hEmail" style="font-size:13px">訂單和電子票會寄到這裡，請確認沒有打錯。</span><span class="ferr" id="eEmail"></span></div>
               <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
               <h3 style="margin-top:6px">付款方式</h3>
               <div class="pay">
@@ -423,7 +423,7 @@ async function submit() {
   ok = setErr('bPhone', 'ePhone', /^09\d{8}$/.test(phone) ? '' : '請填 09 開頭的 10 碼手機') && ok;
   ok = setErr('bGroup', 'eGroup', kind() === 'group' && !group ? '請填團體名稱' : '') && ok;
   const email = $('bEmail').value.trim();
-  ok = setErr('bEmail', 'eEmail', !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Email 格式不對，不想填可以空白') && ok;
+  ok = setErr('bEmail', 'eEmail', !email ? '請填 Email，電子票會寄到這裡' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Email 格式不對，請再檢查一次') && ok;
   ok = setErr(null, 'ePay', pay ? '' : '請選一種付款方式') && ok;
   const bad = rule();
   if (!ok || bad) { $('formErr').hidden = false; $('formErr').textContent = bad || '還有欄位沒填好'; $('buyForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
