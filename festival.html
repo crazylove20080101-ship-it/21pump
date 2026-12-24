@@ -120,7 +120,7 @@
     .ferr { color:var(--bad); font-size:13px; }
     .pay { display:flex; flex-direction:column; gap:8px; }
     .hold { display:flex; gap:10px; align-items:center; background:var(--soft); border-radius:10px; padding:10px 12px; font-size:14px; margin-top:12px; }
-    .hold b { font-family:var(--disp); font-weight:400; font-size:28px; line-height:1; }
+    .hold b { font-family:var(--disp); font-weight:400; font-size:28px; line-height:1; white-space:nowrap; }
     .bar { position:sticky; bottom:0; z-index:15; margin-top:28px; background:var(--bg); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
     .bar .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; }
     .bar__sum { display:flex; flex-direction:column; line-height:1.25; min-width:0; }
@@ -572,7 +572,7 @@ function renderBuy() {
   $('soloTxt').textContent = `每人最多 ${ev.solo_max} 張，同一支手機的訂單合併計算`;
   $('groupTxt').textContent = `一張訂單 ${ev.group_min} 張以上（含 ${ev.group_min} 張），要填團體名稱`;
   $('bookP').textContent = money(ev.prices.book); $('teeP').textContent = money(ev.prices.tee || 0); $('teeRow').hidden = !ev.tee_sizes.length;
-  $('holdH').textContent = ev.hold_hours + 'H';
+  $('holdH').textContent = ev.hold_hours % 24 ? ev.hold_hours + ' 小時' : ev.hold_hours / 24 + ' 天';
   $('cTitle').textContent = `${ev.counter_place}臨櫃付款`;
   $('cInfo').textContent = `付現金。${ev.counter_address}${ev.counter_hours ? '，' + ev.counter_hours : ''}`;
   renderSizes(); drawMap(); paint(); renderCart(); showState();
